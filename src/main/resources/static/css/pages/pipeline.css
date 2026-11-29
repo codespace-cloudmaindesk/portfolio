@@ -1,0 +1,171 @@
+.pipe {
+    --pipe-gap: var(--sp-md);
+    --pipe-link-h: 2.75rem;
+    --pipe-line: color-mix(in srgb, var(--clr-primary) 45%, transparent);
+    margin-bottom: var(--sp-xl);
+}
+
+/* ---- Source bar ---- */
+.pipe-source {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-sm);
+    padding: var(--sp-sm) var(--sp-md);
+}
+
+.pipe-source:hover {
+    transform: none;
+}
+
+.pipe-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--clr-border);
+    border-radius: 50%;
+    background: var(--clr-bg);
+    font-size: 1.3rem;
+    color: var(--clr-primary);
+}
+
+.pipe-source .pipe-icon {
+    border-color: var(--clr-primary);
+    background: var(--clr-primary);
+    color: #fff;
+}
+
+/* ---- Columns ---- */
+.pipe-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--pipe-gap);
+}
+
+.pipe-col {
+    display: flex;
+    flex-direction: column;
+    transition: opacity var(--transition);
+}
+
+.pipe-col:nth-child(2) { --pipe-delay: 0.35s; }
+.pipe-col:nth-child(3) { --pipe-delay: 0.7s; }
+
+.pipe-tile {
+    flex: 1;
+    padding: var(--sp-md);
+}
+
+.pipe-tile:hover {
+    transform: none;
+}
+
+.pipe-head {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+}
+
+.pipe-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+    list-style: none;
+}
+
+.pipe-chips li {
+    padding: 0.1rem 0.7rem;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-pill);
+    background: var(--clr-bg);
+    font-size: 0.8rem;
+    color: var(--clr-text-muted);
+}
+
+/* ---- Connectors with a travelling pulse ---- */
+.pipe-link {
+    position: relative;
+    flex: none;
+    height: var(--pipe-link-h);
+}
+
+.pipe-link::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-left: 1px dashed var(--pipe-line);
+}
+
+.pipe-link::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - 3px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--clr-primary);
+    opacity: 0;
+    animation: pipe-pulse 2.4s linear infinite;
+    animation-delay: var(--pipe-delay, 0s);
+}
+
+/* The second connector pulses just after the first, so the flow reads downwards */
+.pipe-link--out::after {
+    animation-delay: calc(var(--pipe-delay, 0s) + 0.75s);
+}
+
+@keyframes pipe-pulse {
+    0%   { opacity: 1; transform: translateY(-3px); }
+    30%  { opacity: 1; transform: translateY(calc(var(--pipe-link-h) - 3px)); }
+    31%, 100% { opacity: 0; }
+}
+
+/* ---- Hover (pointer devices only): light up one path, dim the others ---- */
+@media (hover: hover) {
+    .pipe-cols:has(.pipe-col:hover) .pipe-col:not(:hover) {
+        opacity: 0.45;
+    }
+
+    .pipe-col:hover .pipe-tile,
+    .pipe-col:hover .home-metric {
+        border-color: var(--clr-primary);
+    }
+
+    .pipe-col:hover .pipe-link::before {
+        border-left-style: solid;
+        border-left-color: var(--clr-primary);
+    }
+
+    .pipe-col:hover .pipe-link::after {
+        animation-duration: 1.2s;
+    }
+
+    .pipe-col:hover .home-metric::after {
+        transform: scaleX(1);
+    }
+}
+
+/* ---- Phones: one column; the flow keeps reading top to bottom ---- */
+@media (max-width: 768px) {
+    .pipe-cols {
+        grid-template-columns: 1fr;
+        gap: var(--sp-sm);
+    }
+
+    .pipe-source {
+        padding: var(--sp-sm);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pipe-link::after {
+        display: none;
+    }
+
+    .pipe-col {
+        transition: none;
+    }
+}
