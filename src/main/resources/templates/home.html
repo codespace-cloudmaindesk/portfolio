@@ -10,6 +10,7 @@
     <link rel="stylesheet" th:href="@{/css/layout.css}" />
     <link rel="stylesheet" th:href="@{/css/components.css}" />
     <link rel="stylesheet" th:href="@{/css/pages/home.css}" />
+    <link rel="stylesheet" th:href="@{/css/pages/pipeline.css}" />
 </head>
 <body>
 
@@ -60,50 +61,89 @@
         </div>
     </section>
 
-    <!-- THE BACKGROUND OVERVIEW -->
+    <!-- PIPELINE: Accounting → three engines → metrics -->
     <section class="container section" aria-labelledby="story-title">
         <header class="home-head">
             <h2 id="story-title" class="section-heading">Where Accounting Meets Code</h2>
         </header>
-        <p class="home-lead" th:each="paragraph : ${about.background}" th:text="${paragraph}"></p>
 
-        <ul class="home-venn">
-            <li class="home-circle">
-                <i class="ti ti-calculator home-icon" aria-hidden="true"></i>
-                <h3>Accounting</h3>
-                <p>
-                <span th:text="${accEdu.qualification}">
-                    BCom in Accounting:
-                </span>
-                    How numbers are produced, controlled and read.
-                </p>
-            </li>
-            <li class="home-circle home-circle-core">
-                <i class="ti ti-topology-star-3 home-icon" aria-hidden="true"></i>
-                <h3>Data &amp; BI</h3>
-                <p>Where the two meet: reporting the business can trust.</p>
-            </li>
-            <li class="home-circle">
-                <i class="ti ti-code home-icon" aria-hidden="true"></i>
-                <h3>Software Engineering</h3>
-                <p>
-                <span th:text="${devEdu.qualification}">
-                    Diploma in Software Engineering:
-                </span>
-                    The systems that put numbers to work.
-                </p>
-            </li>
-        </ul>
+        <div class="pipe" th:with="hasMetrics=${#lists.size(metrics) >= 3}">
 
-        <dl class="home-metrics" th:if="${not #lists.isEmpty(metrics)}">
-            <div class="home-metric" th:each="metric : ${metrics}">
-                <dt th:text="${metric.label}">Label</dt>
-                <dd>
-                    <span class="js-count" th:data-target="${metric.target}" th:text="${metric.target}">0</span>
-                    <span class="home-metric-suffix" th:text="${metric.suffix}"></span>
-                </dd>
+            <div class="card pipe-source">
+                <i class="ti ti-calculator pipe-icon" aria-hidden="true"></i>
+                <div>
+                    <h3 class="card-title">Accounting</h3>
+                    <p class="card-description">
+                        <span th:text="${accEdu.qualification}">BCom in Accounting</span>
+                        · how numbers are produced, controlled and read
+                    </p>
+                </div>
             </div>
-        </dl>
+
+            <div class="pipe-cols">
+
+                <article class="pipe-col">
+                    <div class="pipe-link" aria-hidden="true"></div>
+                    <div class="card pipe-tile">
+                        <div class="pipe-head">
+                            <i class="ti ti-chart-bar pipe-icon" aria-hidden="true"></i>
+                            <h3 class="card-title">Data &amp; BI</h3>
+                        </div>
+                        <p class="card-description">Reporting the business can trust.</p>
+                        <ul class="pipe-chips"><li>SQL</li><li>Power BI</li><li>DAX</li><li>Python</li></ul>
+                    </div>
+                    <div class="pipe-link pipe-link--out" aria-hidden="true"></div>
+                    <dl class="home-metric" th:if="${hasMetrics}" th:with="m=${metrics[0]}">
+                        <dt th:text="${m.label}">Dashboards Built</dt>
+                        <dd>
+                            <span class="js-count" th:data-target="${m.target}" th:text="${m.target}">3</span>
+                            <span class="home-metric-suffix" th:text="${m.suffix}"></span>
+                        </dd>
+                    </dl>
+                </article>
+
+                <article class="pipe-col">
+                    <div class="pipe-link" aria-hidden="true"></div>
+                    <div class="card pipe-tile">
+                        <div class="pipe-head">
+                            <i class="ti ti-code pipe-icon" aria-hidden="true"></i>
+                            <h3 class="card-title">Software Engineering</h3>
+                        </div>
+                        <p class="card-description">The systems that put numbers to work.</p>
+                        <ul class="pipe-chips"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+                    </div>
+                    <div class="pipe-link pipe-link--out" aria-hidden="true"></div>
+                    <dl class="home-metric" th:if="${hasMetrics}" th:with="m=${metrics[1]}">
+                        <dt th:text="${m.label}">Projects Completed</dt>
+                        <dd>
+                            <span class="js-count" th:data-target="${m.target}" th:text="${m.target}">4</span>
+                            <span class="home-metric-suffix" th:text="${m.suffix}"></span>
+                        </dd>
+                    </dl>
+                </article>
+
+                <article class="pipe-col">
+                    <div class="pipe-link" aria-hidden="true"></div>
+                    <div class="card pipe-tile">
+                        <div class="pipe-head">
+                            <i class="ti ti-building-factory-2 pipe-icon" aria-hidden="true"></i>
+                            <h3 class="card-title">SAP &amp; ERP</h3>
+                        </div>
+                        <p class="card-description">Business processes, connected end to end.</p>
+                        <ul class="pipe-chips"><li>S/4HANA</li><li>Cloud ERP</li></ul>
+                    </div>
+                    <div class="pipe-link pipe-link--out" aria-hidden="true"></div>
+                    <dl class="home-metric" th:if="${hasMetrics}" th:with="m=${metrics[2]}">
+                        <dt th:text="${m.label}">SAP Business Processes</dt>
+                        <dd>
+                            <span class="js-count" th:data-target="${m.target}" th:text="${m.target}">4</span>
+                            <span class="home-metric-suffix" th:text="${m.suffix}"></span>
+                        </dd>
+                    </dl>
+                </article>
+
+            </div>
+        </div>
 
         <div class="home-more">
             <a class="home-more-link" th:href="@{/about}">
