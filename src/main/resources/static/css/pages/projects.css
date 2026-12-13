@@ -235,6 +235,12 @@
     to { transform: translateX(0); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .project-case[open] > .case-drawer {
+        animation: none;
+    }
+}
+
 .case-drawer-header {
     display: flex;
     align-items: center;

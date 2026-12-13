@@ -75,12 +75,15 @@
                                     <p th:text="${code} + ' · ' + ${project.status.displayName}">PRJ-01 · Completed</p>
                                 </header>
 
-                                <div class="case-drawer-content">
+                                <div class="case-drawer-content"
+                                     role="region"
+                                     tabindex="0"
+                                     th:aria-labelledby="${'case-title-' + projectStat.count}">
                                     <div class="case-image-wrap">
                                         <img th:src="@{/images/projects/{name}(name=${imageName})}"
                                              th:alt="${project.title + ' project preview'}">
                                     </div>
-                                    <h2 th:text="${project.title}">Project title</h2>
+                                    <h2 th:id="${'case-title-' + projectStat.count}" th:text="${project.title}">Project title</h2>
                                     <p class="case-summary" th:text="${project.shortDescription}">Project summary</p>
 
                                     <div class="case-columns">
