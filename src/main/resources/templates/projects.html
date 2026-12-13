@@ -15,113 +15,108 @@
 <div th:replace="~{fragments :: nav}"></div>
 
 <main>
-<section class="container projects-section" aria-labelledby="projects-heading">
-    <header class="projects-header">
-        <div>
-            <p class="projects-kicker">01 &mdash; Selected Work</p>
-            <h1 class="projects-title" id="projects-heading">Production systems<br>&amp; case studies</h1>
-        </div>
-        <p class="projects-intro">
-            A curated index of data, software engineering, and business-analysis work.
-            Explore the problem, approach, and outcome behind each project.
-        </p>
-    </header>
-
-    <div class="project-list">
-        <article class="project-row"
-                 th:each="project, projectStat : ${projects}"
-                 th:with="imageName=${projectStat.index == 0 ? 'sales-dashboard.png' : (projectStat.index == 1 ? 'forecasting-model.png' : 'etl-pipeline.png')}">
-            <div class="project-visual">
-                <div class="project-visual-top">
-                    <span th:text="${#strings.toUpperCase(project.status.displayName)}">COMPLETED</span>
-                    <span th:text="'PRJ-' + ${#numbers.formatInteger(projectStat.count, 2)}">PRJ-01</span>
-                </div>
-                <img th:src="@{/images/projects/{name}(name=${imageName})}"
-                     th:alt="${project.title + ' project preview'}"
-                     loading="lazy">
+    <section class="container projects-section" aria-labelledby="projects-heading">
+        <header class="projects-header">
+            <div>
+                <p class="projects-kicker">01 &mdash; 03 Featured Projects</p>
+                <h1 class="projects-title" id="projects-heading">Production systems<br>&amp; case studies</h1>
             </div>
+            <p class="projects-intro">
+                A curated index of data, software engineering, and business-analysis work.
+                Explore the problem, approach, and outcome behind each project.
+            </p>
+        </header>
 
-            <div class="project-details">
-                <p class="project-index"
-                   th:text="${#numbers.formatInteger(projectStat.count, 2)} + '. ' + ${project.status.displayName}">01. Completed</p>
-                <h2 class="project-name" th:text="${project.title}">Project title</h2>
-                <p class="project-summary" th:text="${project.shortDescription}">Project summary</p>
-
-                <dl class="project-meta">
-                    <div>
-                        <dt>Focus</dt>
-                        <dd th:text="${project.problem != null ? #strings.abbreviate(project.problem, 48) : 'Business solution'}">Business solution</dd>
+        <div class="project-list">
+            <article class="project-row"
+                     th:each="project, projectStat : ${projects}"
+                     th:with="num=${#numbers.formatInteger(projectStat.count, 2)},
+                          code=${'PRJ-' + num},
+                          techs=${#strings.listJoin(project.technologies, ' · ')},
+                          imageName=${projectStat.index == 0 ? 'sales-dashboard.png' : (projectStat.index == 1 ? 'forecasting-model.png' : 'etl-pipeline.png')}">
+                <div class="project-visual">
+                    <div class="project-visual-top">
+                        <span th:text="${project.status.displayName}">Completed</span>
+                        <span th:text="${code}">PRJ-01</span>
                     </div>
-                    <div>
-                        <dt>Stack</dt>
-                        <dd>
-                            <span th:each="tech, techStat : ${project.technologies}">
-                                <span th:text="${tech}">Technology</span><span th:if="${!techStat.last}"> &middot; </span>
-                            </span>
-                        </dd>
-                    </div>
-                </dl>
+                    <img th:src="@{/images/projects/{name}(name=${imageName})}"
+                         th:alt="${project.title + ' project preview'}"
+                         loading="lazy">
+                </div>
 
-                <div class="project-row-footer">
-                    <span class="project-status" th:text="'PRJ-' + ${#numbers.formatInteger(projectStat.count, 2)} + ' · ' + ${project.status.displayName}">PRJ-01 · Completed</span>
-                    <details class="project-case">
-                        <summary class="project-inspect">
-                            <span class="inspect-label">Inspect case study</span>
-                            <span class="close-label">Close case study</span>
-                            <i class="ti ti-arrow-right inspect-arrow" aria-hidden="true"></i>
-                            <i class="ti ti-x close-icon" aria-hidden="true"></i>
-                        </summary>
-                        <div class="case-drawer">
-                            <header class="case-drawer-header">
-                                <p th:text="'PRJ-' + ${#numbers.formatInteger(projectStat.count, 2)} + ' · ' + ${project.status.displayName}">PRJ-01 · Completed</p>
-                            </header>
+                <div class="project-details">
+                    <p class="project-index"
+                       th:text="${num} + '. ' + ${project.status.displayName}">01. Completed</p>
+                    <h2 class="project-name" th:text="${project.title}">Project title</h2>
+                    <p class="project-summary" th:text="${project.shortDescription}">Project summary</p>
 
-                            <div class="case-drawer-content">
-                                <div class="case-image-wrap">
-                                    <img th:src="@{/images/projects/{name}(name=${imageName})}"
-                                         th:alt="${project.title + ' project preview'}">
-                                </div>
-                                <h2 th:text="${project.title}">Project title</h2>
-                                <p class="case-summary" th:text="${project.shortDescription}">Project summary</p>
-
-                                <div class="case-columns">
-                                    <section>
-                                        <h3>Problem</h3>
-                                        <p th:text="${project.problem != null ? project.problem : 'No problem statement is available.'}">Project problem</p>
-                                    </section>
-                                    <section>
-                                        <h3>Solution</h3>
-                                        <p th:text="${project.solution != null ? project.solution : 'No solution statement is available.'}">Project solution</p>
-                                    </section>
-                                </div>
-                            </div>
-
-                            <footer class="case-drawer-footer">
-                                <p>
-                                    <span th:each="tech, techStat : ${project.technologies}">
-                                        <span th:text="${tech}">Technology</span><span th:if="${!techStat.last}"> &middot; </span>
-                                    </span>
-                                </p>
-                                <div class="case-links">
-                                    <a class="btn btn-secondary"
-                                       th:if="${project.githubUrl}"
-                                       th:href="${project.githubUrl}"
-                                       target="_blank"
-                                       rel="noopener noreferrer">GitHub</a>
-                                    <a class="btn btn-primary"
-                                       th:if="${project.demoUrl}"
-                                       th:href="${project.demoUrl}"
-                                       target="_blank"
-                                       rel="noopener noreferrer">Live Demo</a>
-                                </div>
-                            </footer>
+                    <dl class="project-meta">
+                        <div>
+                            <dt>Focus</dt>
+                            <dd th:text="${project.problem != null ? #strings.abbreviate(project.problem, 48) : 'Business solution'}">Business solution</dd>
                         </div>
-                    </details>
+                        <div>
+                            <dt>Stack</dt>
+                            <dd th:text="${techs}">Java · Spring Boot</dd>
+                        </div>
+                    </dl>
+
+                    <div class="project-row-footer">
+                        <span class="project-status" th:text="${code} + ' · ' + ${project.status.displayName}">PRJ-01 · Completed</span>
+                        <details class="project-case">
+                            <summary class="project-inspect">
+                                <span class="inspect-label">Inspect case study</span>
+                                <span class="close-label">Close case study</span>
+                                <i class="ti ti-arrow-right inspect-arrow" aria-hidden="true"></i>
+                                <i class="ti ti-x close-icon" aria-hidden="true"></i>
+                            </summary>
+                            <div class="case-drawer">
+                                <header class="case-drawer-header">
+                                    <p th:text="${code} + ' · ' + ${project.status.displayName}">PRJ-01 · Completed</p>
+                                </header>
+
+                                <div class="case-drawer-content">
+                                    <div class="case-image-wrap">
+                                        <img th:src="@{/images/projects/{name}(name=${imageName})}"
+                                             th:alt="${project.title + ' project preview'}">
+                                    </div>
+                                    <h2 th:text="${project.title}">Project title</h2>
+                                    <p class="case-summary" th:text="${project.shortDescription}">Project summary</p>
+
+                                    <div class="case-columns">
+                                        <section>
+                                            <h3>Problem</h3>
+                                            <p th:text="${project.problem != null ? project.problem : 'No problem statement is available.'}">Project problem</p>
+                                        </section>
+                                        <section>
+                                            <h3>Solution</h3>
+                                            <p th:text="${project.solution != null ? project.solution : 'No solution statement is available.'}">Project solution</p>
+                                        </section>
+                                    </div>
+                                </div>
+
+                                <footer class="case-drawer-footer">
+                                    <p th:text="${techs}">Java · Spring Boot</p>
+                                    <div class="case-links">
+                                        <a class="btn btn-secondary"
+                                           th:if="${project.githubUrl}"
+                                           th:href="${project.githubUrl}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">GitHub</a>
+                                        <a class="btn btn-primary"
+                                           th:if="${project.demoUrl}"
+                                           th:href="${project.demoUrl}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">Live Demo</a>
+                                    </div>
+                                </footer>
+                            </div>
+                        </details>
+                    </div>
                 </div>
-            </div>
-        </article>
-    </div>
-</section>
+            </article>
+        </div>
+    </section>
 </main>
 
 <div th:replace="~{fragments :: footer}"></div>

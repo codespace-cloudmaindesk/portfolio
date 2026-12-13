@@ -264,13 +264,6 @@
     from { opacity: 0; transform: translateY(8px); }
 }
 
-/* ---- Phones ------------------------------------------------------
-   Desktop reads left to right: three columns hang off the source bar.
-   On a phone, stacking those columns would make one path's output sit
-   directly above the next path's tile, which reads as "output feeds the
-   next path". So each path becomes a self-contained group (tile + KPI)
-   and a single rail on the left branches from the source to every group,
-   like a timeline. Nothing connects one group to another except the rail. */
 @media (max-width: 768px) {
     .pipe {
         --pipe-link-h: 1.5rem;
