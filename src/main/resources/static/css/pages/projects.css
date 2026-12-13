@@ -1,0 +1,416 @@
+.projects-section {
+    padding: clamp(3.5rem, 8vw, 7rem) 0 5rem;
+}
+
+.projects-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+    align-items: end;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+}
+
+.projects-kicker,
+.project-index,
+.project-status {
+    color: var(--clr-primary);
+    font-family: "Courier New", monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.projects-title {
+    margin-top: 0.9rem;
+    max-width: 780px;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+}
+
+.projects-intro {
+    max-width: 420px;
+    color: var(--clr-text-subtle);
+    line-height: 1.75;
+}
+
+.project-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+    min-height: 390px;
+    border: 1px solid var(--clr-border);
+    background: var(--clr-nav-bg);
+}
+
+.project-row + .project-row {
+    margin-top: 1.25rem;
+}
+
+.project-visual {
+    position: relative;
+    min-height: 390px;
+    background:
+        linear-gradient(rgba(253, 111, 0, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(253, 111, 0, 0.09) 1px, transparent 1px),
+        #f7f4ef;
+    background-size: 32px 32px;
+    border-right: 1px solid var(--clr-border);
+    overflow: hidden;
+}
+
+.project-visual-top {
+    position: absolute;
+    z-index: 2;
+    inset: 0 0 auto 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    color: #fff;
+    background: rgba(20, 20, 20, 0.78);
+    font-family: "Courier New", monospace;
+    font-size: 0.72rem;
+}
+
+.project-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    object-fit: cover;
+}
+
+.project-details {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.project-name {
+    margin: 0.55rem 0 0.8rem;
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+.project-summary {
+    color: var(--clr-text-subtle);
+    line-height: 1.75;
+}
+
+.project-meta {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 1.25rem;
+    margin-top: 1.8rem;
+}
+
+.project-meta div {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-meta dt {
+    margin-bottom: 0.35rem;
+    color: var(--clr-text-muted);
+    font-family: "Courier New", monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.project-meta dd {
+    color: var(--clr-text-subtle);
+    font-family: "Courier New", monospace;
+    font-size: 0.78rem;
+    line-height: 1.5;
+}
+
+.project-row-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--clr-border);
+}
+
+.project-status {
+    color: var(--clr-text-subtle);
+}
+
+.project-inspect {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--clr-primary);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.project-inspect::-webkit-details-marker {
+    display: none;
+}
+
+.project-inspect .close-label,
+.project-inspect .close-icon {
+    display: none;
+}
+
+.project-inspect .inspect-arrow {
+    transition: transform var(--transition);
+}
+
+.project-inspect:hover i {
+    transform: translateX(4px);
+}
+
+.project-case[open]::before {
+    content: "";
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    background: rgba(20, 20, 20, 0.46);
+    backdrop-filter: blur(3px);
+}
+
+.project-case[open] > .project-inspect {
+    position: fixed;
+    z-index: 1103;
+    top: 0.7rem;
+    right: max(calc((100vw - 610px) / 2 + 1rem), 1rem);
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    border: 1px solid var(--clr-border);
+    background: var(--clr-bg);
+    color: var(--clr-text-muted);
+}
+
+.project-case[open] > .project-inspect .inspect-label,
+.project-case[open] > .project-inspect .inspect-arrow {
+    display: none;
+}
+
+.project-case[open] > .project-inspect .close-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    display: block;
+}
+
+.project-case[open] > .project-inspect .close-icon {
+    display: block;
+}
+
+.project-case[open] > .case-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    z-index: 1101;
+    top: 0;
+    right: 0;
+    width: min(610px, 56vw);
+    height: 100dvh;
+    background: var(--clr-bg);
+    border-left: 1px solid var(--clr-border);
+    box-shadow: -20px 0 50px rgba(0, 0, 0, 0.16);
+    animation: case-drawer-enter 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes case-drawer-enter {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-case[open] > .case-drawer {
+        animation: none;
+    }
+}
+
+.case-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 66px;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.case-drawer-header p,
+.case-drawer-footer p {
+    color: var(--clr-primary);
+    font-family: "Courier New", monospace;
+    font-size: 0.76rem;
+}
+
+.case-close {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--clr-border);
+    background: transparent;
+    color: var(--clr-text-muted);
+    cursor: pointer;
+}
+
+.case-drawer-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.case-image-wrap {
+    height: 230px;
+    margin-bottom: 1.5rem;
+    background: #f7f4ef;
+    border: 1px solid var(--clr-border);
+    overflow: hidden;
+}
+
+.case-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.case-drawer-content h2 {
+    margin-bottom: 0.7rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+}
+
+.case-summary {
+    color: var(--clr-text-subtle);
+    line-height: 1.75;
+}
+
+.case-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.case-columns h3 {
+    margin-bottom: 0.5rem;
+    color: var(--clr-primary);
+    font-family: "Courier New", monospace;
+    font-size: 0.78rem;
+}
+
+.case-columns p {
+    color: var(--clr-text-subtle);
+    line-height: 1.7;
+}
+
+.case-drawer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 82px;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--clr-border);
+}
+
+.case-links {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.case-links .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.65rem 1.1rem;
+}
+
+@media (max-width: 900px) {
+    .projects-header {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .project-row {
+        grid-template-columns: 1fr;
+    }
+
+    .project-visual,
+    .project-visual img {
+        min-height: 300px;
+    }
+
+    .project-visual {
+        border-right: 0;
+        border-bottom: 1px solid var(--clr-border);
+    }
+
+    .project-case[open] > .case-drawer {
+        width: min(680px, 82vw);
+    }
+}
+
+@media (max-width: 640px) {
+    .projects-section {
+        padding-top: 3rem;
+    }
+
+    .projects-title {
+        font-size: clamp(2.3rem, 13vw, 3.5rem);
+    }
+
+    .project-visual,
+    .project-visual img {
+        min-height: 240px;
+    }
+
+    .project-meta,
+    .case-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .project-row-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .project-inspect {
+        min-height: 44px;
+    }
+
+    .project-case[open] > .case-drawer {
+        width: 100%;
+    }
+
+    .project-case[open] > .project-inspect {
+        right: 1rem;
+    }
+
+    .case-image-wrap {
+        height: 180px;
+    }
+
+    .case-drawer-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .case-links .btn {
+        flex: 1;
+        justify-content: center;
+    }
+}

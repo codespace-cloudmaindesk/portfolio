@@ -1,8 +1,33 @@
 .pipe {
     --pipe-gap: var(--sp-md);
     --pipe-link-h: 2.75rem;
-    --pipe-line: color-mix(in srgb, var(--clr-primary) 45%, transparent);
+
+    position: relative;
     margin-bottom: var(--sp-xl);
+    padding: var(--sp-lg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-card);
+    background: color-mix(in srgb, var(--clr-primary) 3%, var(--clr-bg));
+}
+
+/* Blueprint grid, fading toward the edges */
+.pipe::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image:
+            linear-gradient(var(--clr-border) 1px, transparent 1px),
+            linear-gradient(90deg, var(--clr-border) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+    pointer-events: none;
+}
+
+/* Keep real content above the grid */
+.pipe > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* ---- Source bar ---- */
@@ -41,11 +66,13 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--pipe-gap);
+    counter-reset: path;
 }
 
 .pipe-col {
     display: flex;
     flex-direction: column;
+    counter-increment: path;
     transition: opacity var(--transition);
 }
 
@@ -84,18 +111,41 @@
     color: var(--clr-text-muted);
 }
 
-/* ---- Connectors with a travelling pulse ---- */
+/* ---- Labels (same style as the footer headings) ---- */
+.pipe-source > div::before,
+.pipe-tile::before,
+.pipe .home-metric::before {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--clr-text-subtle);
+}
+
+.pipe-source > div::before { content: "Source"; }
+.pipe-tile::before         { content: "Path " counter(path, decimal-leading-zero); margin-bottom: calc(var(--sp-xs) * -1); }
+.pipe .home-metric::before { content: "Output"; order: 99; } /* column-reverse: highest order sits on top */
+
+/* ---- Connectors: dashes that flow downward, plus a travelling pulse ---- */
 .pipe-link {
     position: relative;
     flex: none;
     height: var(--pipe-link-h);
+    /* "port": a half-dot where the wire plugs into the next card */
+    background: radial-gradient(circle at 50% 100%, var(--clr-primary) 0 4px, transparent 4.5px);
 }
 
 .pipe-link::before {
     content: "";
     position: absolute;
     inset: 0 auto 0 50%;
-    border-left: 1px dashed var(--pipe-line);
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(to bottom, var(--clr-primary) 0 5px, transparent 5px) 0 0 / 2px 11px repeat-y;
+    opacity: 0.45;
+    animation: pipe-flow 1s linear infinite;
+    animation-delay: var(--pipe-delay, 0s);
 }
 
 .pipe-link::after {
@@ -107,6 +157,7 @@
     height: 6px;
     border-radius: 50%;
     background: var(--clr-primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--clr-primary) 22%, transparent);
     opacity: 0;
     animation: pipe-pulse 2.4s linear infinite;
     animation-delay: var(--pipe-delay, 0s);
@@ -117,9 +168,13 @@
     animation-delay: calc(var(--pipe-delay, 0s) + 0.75s);
 }
 
+@keyframes pipe-flow {
+    to { background-position: 0 11px; }
+}
+
 @keyframes pipe-pulse {
-    0%   { opacity: 1; transform: translateY(-3px); }
-    30%  { opacity: 1; transform: translateY(calc(var(--pipe-link-h) - 3px)); }
+    0%        { opacity: 1; transform: translateY(-3px); }
+    30%       { opacity: 1; transform: translateY(calc(var(--pipe-link-h) - 3px)); }
     31%, 100% { opacity: 0; }
 }
 
@@ -134,9 +189,14 @@
         border-color: var(--clr-primary);
     }
 
+    .pipe-col:hover .pipe-tile {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+
     .pipe-col:hover .pipe-link::before {
-        border-left-style: solid;
-        border-left-color: var(--clr-primary);
+        opacity: 1;
+        animation-duration: 0.5s;
     }
 
     .pipe-col:hover .pipe-link::after {
@@ -148,21 +208,210 @@
     }
 }
 
-/* ---- Phones: one column; the flow keeps reading top to bottom ---- */
+/* ---- KPI (output) plates ----
+   Symbol first, then the number: "+3". The symbol still comes from the
+   `suffix` field in metrics.json; only its position changes (CSS, no markup). */
+.pipe .home-metric {
+    gap: 0.5rem;
+    padding: var(--sp-md) var(--sp-md) calc(var(--sp-md) + 4px);
+}
+
+.pipe .home-metric dd {
+    font-size: 3rem;
+    transition: color var(--transition);
+}
+
+.pipe .home-metric-suffix {
+    left: auto;
+    right: 100%;
+    margin-left: 0;
+    margin-right: 0.08em;
+    font-size: 0.7em;
+    top: 0.12em;
+    color: var(--clr-primary-dark);
+}
+
+/* Label under the number reads as a caption, not a second headline */
+.pipe .home-metric dt {
+    font-size: 0.9rem;
+    color: var(--clr-text-muted);
+}
+
+@media (hover: hover) {
+    /* Hovering a path colours its KPI, so cause and result read together */
+    .pipe-col:hover .home-metric dd {
+        color: var(--clr-primary-dark);
+    }
+}
+
+/* ---- Reveal sequence: hidden only while armed (JS adds the classes) ---- */
+.pipe--armed:not(.pipe--live) :is(.pipe-source, .pipe-link, .pipe-tile, .home-metric) {
+    opacity: 0;
+}
+
+.pipe--live :is(.pipe-source, .pipe-link, .pipe-tile, .home-metric) {
+    animation: pipe-rise 0.5s var(--easing-smooth) backwards;
+    animation-delay: calc(var(--rv, 0s) + var(--pipe-delay, 0s));
+}
+
+.pipe-source    { --rv: 0s; }
+.pipe-link      { --rv: 0.3s; }
+.pipe-tile      { --rv: 0.6s; }
+.pipe-link--out { --rv: 0.9s; }
+.home-metric    { --rv: 1.2s; }
+
+@keyframes pipe-rise {
+    from { opacity: 0; transform: translateY(8px); }
+}
+
 @media (max-width: 768px) {
-    .pipe-cols {
-        grid-template-columns: 1fr;
-        gap: var(--sp-sm);
+    .pipe {
+        --pipe-link-h: 1.5rem;
+        padding: var(--sp-sm);
     }
 
     .pipe-source {
         padding: var(--sp-sm);
     }
+
+    .pipe-cols {
+        --indent: 2.25rem;                         /* space reserved for the rail */
+        --rail-x: 0.75rem;                         /* rail centre, from the left */
+        --branch-y: calc(var(--sp-md) + 0.65rem);  /* branch height inside a group */
+        --pipe-group-gap: 2.5rem;
+        grid-template-columns: 1fr;
+        gap: var(--pipe-group-gap);
+        padding: var(--pipe-group-gap) 0 0 var(--indent);
+    }
+
+    .pipe-col {
+        position: relative;
+    }
+
+    /* The rail replaces the desktop connector that came down from the source */
+    .pipe-col > .pipe-link:not(.pipe-link--out) {
+        display: none;
+    }
+
+    /* Rail segment: runs beside every group except the last, which stops at its branch */
+    .pipe-col::before {
+        content: "";
+        position: absolute;
+        top: calc(var(--pipe-group-gap) * -1);
+        bottom: calc(var(--pipe-group-gap) * -1);
+        left: calc(var(--rail-x) - var(--indent) - 1px);
+        width: 2px;
+        background: linear-gradient(to bottom, var(--clr-primary) 0 5px, transparent 5px) 0 0 / 2px 11px repeat-y;
+        opacity: 0.45;
+        animation: pipe-flow 1s linear infinite;
+    }
+
+    .pipe-col:last-child::before {
+        bottom: auto;
+        height: calc(var(--pipe-group-gap) + var(--branch-y));
+    }
+
+    /* Branch + node where the rail meets a group */
+    .pipe-col::after {
+        content: "";
+        position: absolute;
+        top: calc(var(--branch-y) - 4px);
+        left: calc(var(--rail-x) - var(--indent) - 4px);
+        width: calc(var(--indent) - var(--rail-x) + 4px);
+        height: 8px;
+        background:
+                radial-gradient(circle at 4px 4px, var(--clr-primary) 0 4px, transparent 4.5px) no-repeat,
+                linear-gradient(color-mix(in srgb, var(--clr-primary) 45%, transparent), color-mix(in srgb, var(--clr-primary) 45%, transparent)) 4px 3px / 100% 2px no-repeat;
+    }
+
+    /* Slightly larger small text; phones are read closer, but the root size is 80% */
+    .pipe-source > div::before,
+    .pipe-tile::before,
+    .pipe .home-metric::before {
+        font-size: 0.85rem;
+    }
+
+    .pipe-chips li {
+        font-size: 0.85rem;
+    }
+
+    /* KPI becomes a compact row: number on the left, caption on the right */
+    .pipe .home-metric {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "lbl lbl"
+            "num cap";
+        align-items: center;
+        justify-items: start;
+        column-gap: var(--sp-sm);
+        row-gap: 0.25rem;
+        padding: var(--sp-sm) var(--sp-md) calc(var(--sp-sm) + 4px);
+        text-align: left;
+    }
+
+    .pipe .home-metric::before { grid-area: lbl; }
+    .pipe .home-metric dt      { grid-area: cap; font-size: 0.95rem; }
+    .pipe .home-metric dt::before { display: none; }
+
+    .pipe .home-metric dd {
+        grid-area: num;
+        display: flex;
+        flex-direction: row-reverse;   /* symbol first, then the number */
+        justify-content: flex-end;
+        align-items: baseline;
+        font-size: 2.25rem;
+    }
+
+    .pipe .home-metric-suffix {
+        position: static;
+        margin: 0 0.08em 0 0;
+        font-size: 0.7em;
+    }
+
+    /* Reveal top to bottom, group by group, so nothing animates off-screen first */
+    .pipe-col:nth-child(1) { --pipe-delay: 0.3s; }
+    .pipe-col:nth-child(2) { --pipe-delay: 0.9s; }
+    .pipe-col:nth-child(3) { --pipe-delay: 1.5s; }
+    .pipe-tile             { --rv: 0s; }
+    .pipe-link--out        { --rv: 0.15s; }
+    .home-metric           { --rv: 0.3s; }
+
+    .pipe--armed:not(.pipe--live) .pipe-col::before,
+    .pipe--armed:not(.pipe--live) .pipe-col::after {
+        opacity: 0;
+    }
+
+    .pipe--live .pipe-col::before {
+        animation: pipe-flow 1s linear infinite, pipe-fade 0.5s ease backwards;
+        animation-delay: 0s, var(--pipe-delay, 0s);
+    }
+
+    .pipe--live .pipe-col::after {
+        animation: pipe-fade 0.5s ease backwards;
+        animation-delay: var(--pipe-delay, 0s);
+    }
+}
+
+@keyframes pipe-fade {
+    from { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .pipe-link::before,
+    .pipe-link::after,
+    .pipe-col::before,
+    .pipe--live .pipe-col::before,
+    .pipe--live .pipe-col::after {
+        animation: none;
+    }
+
     .pipe-link::after {
         display: none;
+    }
+
+    .pipe--live :is(.pipe-source, .pipe-link, .pipe-tile, .home-metric) {
+        animation: none;
     }
 
     .pipe-col {

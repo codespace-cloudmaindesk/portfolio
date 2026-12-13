@@ -136,8 +136,8 @@
                     <dl class="home-metric" th:if="${hasMetrics}" th:with="m=${metrics[2]}">
                         <dt th:text="${m.label}">SAP Business Processes</dt>
                         <dd>
-                            <span class="js-count" th:data-target="${m.target}" th:text="${m.target}">4</span>
                             <span class="home-metric-suffix" th:text="${m.suffix}"></span>
+                            <span class="js-count" th:data-target="${m.target}" th:text="${m.target}">4</span>
                         </dd>
                     </dl>
                 </article>
