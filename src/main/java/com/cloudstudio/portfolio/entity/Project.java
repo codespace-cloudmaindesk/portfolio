@@ -52,6 +52,12 @@ public class Project {
     @Column(name = "featured")
     private boolean featured;
 
+    @Column(name = "image_url")
+    private String imageUrl;
+
+    @Column(name = "display_order")
+    private Integer displayOrder;
+
     @Setter(AccessLevel.NONE)
     @CreationTimestamp
     private LocalDateTime createdAt;

@@ -1,4 +1,5 @@
 .projects-section {
+    --projects-surface-grid: #f7f4ef;
     padding: clamp(3.5rem, 8vw, 7rem) 0 5rem;
 }
 
@@ -40,6 +41,14 @@
     flex-direction: column;
 }
 
+.projects-empty {
+    padding: clamp(2rem, 4vw, 3rem);
+    border: 1px solid var(--clr-border);
+    background: var(--clr-nav-bg);
+    color: var(--clr-text-subtle);
+    line-height: 1.75;
+}
+
 .project-row {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
@@ -58,7 +67,7 @@
     background:
         linear-gradient(rgba(253, 111, 0, 0.09) 1px, transparent 1px),
         linear-gradient(90deg, rgba(253, 111, 0, 0.09) 1px, transparent 1px),
-        #f7f4ef;
+        var(--projects-surface-grid);
     background-size: 32px 32px;
     border-right: 1px solid var(--clr-border);
     overflow: hidden;
@@ -71,7 +80,7 @@
     display: flex;
     justify-content: space-between;
     padding: 0.9rem 1rem;
-    color: #fff;
+    color: var(--clr-bg);
     background: rgba(20, 20, 20, 0.78);
     font-family: "Courier New", monospace;
     font-size: 0.72rem;
@@ -169,8 +178,16 @@
     transition: transform var(--transition);
 }
 
-.project-inspect:hover i {
-    transform: translateX(4px);
+.project-inspect:focus-visible,
+.case-drawer-content:focus-visible {
+    outline: 2px solid var(--clr-primary);
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .project-case:not([open]) > .project-inspect:hover .inspect-arrow {
+        transform: translateX(4px);
+    }
 }
 
 .project-case[open]::before {
@@ -186,7 +203,7 @@
     position: fixed;
     z-index: 1103;
     top: 0.7rem;
-    right: max(calc((100vw - 610px) / 2 + 1rem), 1rem);
+    right: 1.5rem;
     justify-content: center;
     width: 44px;
     height: 44px;
@@ -246,7 +263,7 @@
     align-items: center;
     justify-content: space-between;
     min-height: 66px;
-    padding: 0 1.5rem;
+    padding: 0 4.5rem 0 1.5rem;
     border-bottom: 1px solid var(--clr-border);
 }
 
@@ -255,15 +272,6 @@
     color: var(--clr-primary);
     font-family: "Courier New", monospace;
     font-size: 0.76rem;
-}
-
-.case-close {
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--clr-border);
-    background: transparent;
-    color: var(--clr-text-muted);
-    cursor: pointer;
 }
 
 .case-drawer-content {
@@ -275,7 +283,7 @@
 .case-image-wrap {
     height: 230px;
     margin-bottom: 1.5rem;
-    background: #f7f4ef;
+    background: var(--projects-surface-grid);
     border: 1px solid var(--clr-border);
     overflow: hidden;
 }
