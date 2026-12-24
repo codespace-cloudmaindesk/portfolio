@@ -1,0 +1,38 @@
+{
+  "pageTitle": "Projects | Portfolio",
+  "kickerLabel": "Featured Projects",
+  "headingLines": [
+    "Production systems",
+    "& case studies"
+  ],
+  "intro": "A curated index of data, software engineering, and business-analysis work. Explore the problem, approach, and outcome behind each project.",
+  "codePrefix": "PRJ",
+  "technologySeparator": " · ",
+  "focusMaxLength": 48,
+  "imageBasePath": "/images/projects/",
+  "defaultImage": "sales-dashboard.png",
+  "fallbackImages": [
+    "sales-dashboard.png",
+    "forecasting-model.png",
+    "etl-pipeline.png"
+  ],
+  "projectImages": {},
+  "emptyMessage": "No projects are currently available. Please check back soon.",
+  "labels": {
+    "focus": "Focus",
+    "stack": "Stack",
+    "problem": "Problem",
+    "solution": "Solution",
+    "inspectCaseStudy": "Inspect case study",
+    "closeCaseStudy": "Close case study",
+    "github": "GitHub",
+    "liveDemo": "Live Demo",
+    "defaultFocus": "Business solution",
+    "emptyProblem": "No problem statement is available.",
+    "emptySolution": "No solution statement is available.",
+    "emptyTechnologies": "Not specified",
+    "defaultStatus": "In Progress",
+    "defaultTitle": "Untitled Project",
+    "previewAltSuffix": "project preview"
+  }
+}
