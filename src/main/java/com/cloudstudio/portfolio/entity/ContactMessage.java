@@ -1,10 +1,9 @@
+
 package com.cloudstudio.portfolio.entity;
 
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -12,12 +11,11 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "contact_message")
 @Getter
-@Setter
-@NoArgsConstructor
+@NoArgsConstructor(access = lombok.AccessLevel.PROTECTED)
 public class ContactMessage {
 
     @Id
-    @GeneratedValue( strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(name = "name", nullable = false)
@@ -29,7 +27,13 @@ public class ContactMessage {
     @Column(name = "message", nullable = false)
     private String message;
 
-    @Setter(AccessLevel.NONE)
     @CreationTimestamp
+    @Column(updatable = false)
     private LocalDateTime createdAt;
+
+    public ContactMessage(String name, String email, String message) {
+        this.name = name;
+        this.email = email;
+        this.message = message;
+    }
 }

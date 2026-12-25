@@ -19,8 +19,6 @@ public class ProjectServiceImpl implements ProjectService {
     @Override
     @Transactional(readOnly = true)
     public List<Project> getAllProjects() {
-        List<Project> projects = projectRepository.findAll();
-        projects.forEach(project -> project.getTechnologies().size());
-        return projects;
+        return projectRepository.findAllOrderedWithTechnologies();
     }
 }
