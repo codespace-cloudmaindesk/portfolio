@@ -64,7 +64,13 @@
     <!-- PIPELINE: Accounting → three engines → metrics -->
     <section class="container section" aria-labelledby="story-title">
         <header class="home-head">
-            <h2 id="story-title" class="section-heading">Where Accounting Meets Code</h2>
+            <h2 id="story-title" class="section-heading">
+                Where Accounting Meets Technology
+            </h2>
+            <p class="home-lead">
+                Combining business understanding, data and technology
+                to build practical solutions.
+            </p>
         </header>
 
         <div class="pipe" th:with="hasMetrics=${#lists.size(metrics) >= 3}">
@@ -72,7 +78,7 @@
             <div class="card pipe-source">
                 <i class="ti ti-calculator pipe-icon" aria-hidden="true"></i>
                 <div>
-                    <h3 class="card-title">Accounting</h3>
+                    <h3 class="card-title">Accounting &amp; Business Foundation</h3>
                     <p class="card-description">
                         <span th:text="${accEdu.qualification}">BCom in Accounting</span>
                         · how numbers are produced, controlled and read
