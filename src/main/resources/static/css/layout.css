@@ -106,6 +106,14 @@ body {
     transition: width var(--transition);
 }
 
+/*.nav-links a:is(:hover, .active) {*/
+/*    color: var(--clr-primary);*/
+/*}*/
+
+/*.nav-links a:is(:hover, .active)::after {*/
+/*    width: 100%;*/
+/*}*/
+
 .nav-links a:is(:hover, .active) {
     color: var(--clr-primary);
 }
