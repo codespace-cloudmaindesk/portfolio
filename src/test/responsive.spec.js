@@ -68,3 +68,17 @@ test('mobile navigation opens and closes', async ({ page }) => {
     await expect(menu).not.toHaveClass(/active/);
     await expect(overlay).not.toHaveClass(/active/);
 });
+
+test('only the current desktop navigation link is active', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+
+    await page.goto('/experience');
+
+    const desktopLinks = page.locator('.desktop-nav a.active');
+
+    await expect(desktopLinks).toHaveCount(1);
+
+    await expect(
+        page.locator('.desktop-nav a[aria-current="page"]')
+    ).toHaveText('Experience');
+});
