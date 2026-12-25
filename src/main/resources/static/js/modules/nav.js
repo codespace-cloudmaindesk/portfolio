@@ -1,3 +1,4 @@
+
 (function () {
     'use strict';
 
@@ -7,6 +8,7 @@
     var nav;
 
     var SCROLL_THRESHOLD = 10;
+    var DESKTOP_BREAKPOINT = 768;
 
     /**
      * Normalise paths so that /about and /about/ match.
@@ -65,35 +67,47 @@
         if (!menu || !toggle) return;
 
         menu.classList.add('active');
+        menu.inert = false;
+        menu.setAttribute('aria-hidden', 'false');
+
         toggle.classList.add('active');
+        toggle.setAttribute('aria-expanded', 'true');
 
         if (overlay) {
             overlay.classList.add('active');
         }
 
-        toggle.setAttribute('aria-expanded', 'true');
-        menu.setAttribute('aria-hidden', 'false');
-
         document.body.style.overflow = 'hidden';
+
+        var firstLink = menu.querySelector('a');
+
+        if (firstLink) {
+            firstLink.focus();
+        }
     }
 
     /**
      * Close the mobile navigation drawer.
      */
-    function closeMenu() {
+    function closeMenu(restoreFocus) {
         if (!menu || !toggle) return;
 
         menu.classList.remove('active');
+        menu.inert = true;
+        menu.setAttribute('aria-hidden', 'true');
+
         toggle.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
 
         if (overlay) {
             overlay.classList.remove('active');
         }
 
-        toggle.setAttribute('aria-expanded', 'false');
-        menu.setAttribute('aria-hidden', 'true');
-
         document.body.style.overflow = '';
+
+        if (restoreFocus) {
+            toggle.focus();
+        }
     }
 
     /**
@@ -102,41 +116,39 @@
     function onHamburgerClick(event) {
         event.stopPropagation();
 
+        if (!menu) return;
+
         var isOpen = menu.classList.contains('active');
 
         if (isOpen) {
-            closeMenu();
+            closeMenu(false);
         } else {
             openMenu();
         }
     }
 
     /**
-     * Handle touch interaction on mobile.
-     */
-    function onHamburgerTouch(event) {
-        event.preventDefault();
-        onHamburgerClick(event);
-    }
-
-    /**
      * Close the drawer when a navigation link is selected.
      */
-    function bindLinkClose(link) {
-        link.addEventListener('click', closeMenu);
+    function onMenuClick(event) {
+        if (event.target.closest('a')) {
+            closeMenu(false);
+        }
     }
 
     /**
      * Close the drawer when clicking outside it.
      */
     function onDocumentClick(event) {
-        if (!menu.classList.contains('active')) return;
+        if (!menu || !toggle || !menu.classList.contains('active')) {
+            return;
+        }
 
         var clickedInsideMenu = menu.contains(event.target);
         var clickedOnToggle = toggle.contains(event.target);
 
         if (!clickedInsideMenu && !clickedOnToggle) {
-            closeMenu();
+            closeMenu(false);
         }
     }
 
@@ -144,9 +156,8 @@
      * Close the drawer using the Escape key.
      */
     function onEscapeKey(event) {
-        if (event.key === 'Escape' && menu.classList.contains('active')) {
-            closeMenu();
-            toggle.focus();
+        if (event.key === 'Escape' && menu && menu.classList.contains('active')) {
+            closeMenu(true);
         }
     }
 
@@ -165,21 +176,19 @@
         if (!toggle || !menu) return;
 
         toggle.setAttribute('aria-expanded', 'false');
-        menu.setAttribute('aria-hidden', 'true');
 
-        toggle.addEventListener(
-            'touchstart',
-            onHamburgerTouch,
-            { passive: false }
-        );
+        menu.inert = true;
+        menu.setAttribute('aria-hidden', 'true');
 
         toggle.addEventListener('click', onHamburgerClick);
 
         if (overlay) {
-            overlay.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', function () {
+                closeMenu(false);
+            });
         }
 
-        menu.querySelectorAll('a').forEach(bindLinkClose);
+        menu.addEventListener('click', onMenuClick);
 
         document.addEventListener('click', onDocumentClick);
         document.addEventListener('keydown', onEscapeKey);
@@ -191,8 +200,8 @@
         );
 
         window.addEventListener('resize', function () {
-            if (window.innerWidth > 768) {
-                closeMenu();
+            if (window.innerWidth > DESKTOP_BREAKPOINT) {
+                closeMenu(false);
             }
         });
     }
