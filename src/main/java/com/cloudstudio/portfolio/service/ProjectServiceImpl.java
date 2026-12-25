@@ -21,4 +21,10 @@ public class ProjectServiceImpl implements ProjectService {
     public List<Project> getAllProjects() {
         return projectRepository.findAllOrderedWithTechnologies();
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Project> getFeaturedProjects() {
+        return projectRepository.findTop3ByFeaturedTrueOrderByCreatedAtDescIdDesc();
+    }
 }

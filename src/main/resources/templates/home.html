@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -11,6 +11,7 @@
     <link rel="stylesheet" th:href="@{/css/components.css}" />
     <link rel="stylesheet" th:href="@{/css/pages/home.css}" />
     <link rel="stylesheet" th:href="@{/css/pages/pipeline.css}" />
+    <link rel="stylesheet" th:href="@{/css/pages/projects.css}" />
 </head>
 <body>
 
@@ -159,6 +160,102 @@
         </div>
     </section>
 
+
+<!-- FEATURED PROJECTS -->
+<section class="container projects-section home-featured-section"
+         aria-labelledby="featured-projects-heading"
+         th:with="content=${featuredProjects.content}, labels=${featuredProjects.content.labels}">
+
+    <header class="projects-header">
+        <div>
+            <p class="projects-kicker">SELECTED WORK</p>
+            <h2 class="projects-title" id="featured-projects-heading">
+                Featured<br>Projects
+            </h2>
+        </div>
+
+        <p class="projects-intro">
+            A selection of projects demonstrating how I combine
+            business understanding, data and software engineering
+            to solve practical problems.
+        </p>
+    </header>
+
+    <div class="projects-empty" th:if="${featuredProjects.empty}">
+        <p>No featured projects are available yet.</p>
+    </div>
+
+    <div class="project-list" th:unless="${featuredProjects.empty}">
+
+        <article class="project-row"
+                 th:each="project : ${featuredProjects.projects}"
+                 th:classappend="${project.featured} ? ' project-row--featured' : ''">
+
+            <div class="project-visual">
+                <div class="project-visual-top">
+                    <span th:text="${project.statusLabel}"></span>
+                    <span th:text="${project.code}"></span>
+                </div>
+
+                <img th:if="${!#strings.isEmpty(project.imageUrl)}"
+                     th:src="@{${project.imageUrl}}"
+                     th:alt="${project.imageAlt}"
+                     loading="lazy">
+            </div>
+
+            <div class="project-details">
+                <p class="project-index" th:text="${project.indexLabel}"></p>
+
+                <h3 class="project-name" th:text="${project.title}"></h3>
+
+                <p class="project-summary"
+                   th:text="${project.shortDescription}"></p>
+
+                <dl class="project-meta">
+                    <div>
+                        <dt th:text="${labels.focus}"></dt>
+                        <dd th:text="${project.focus}"></dd>
+                    </div>
+                    <div>
+                        <dt th:text="${labels.stack}"></dt>
+                        <dd th:text="${project.technologiesText}"></dd>
+                    </div>
+                </dl>
+
+                <div class="project-row-footer">
+                    <span class="project-status"
+                          th:text="${project.codeAndStatus}"></span>
+
+                    <div class="case-links" th:if="${project.hasLinks()}">
+
+                        <a class="btn btn-secondary"
+                           th:if="${project.githubUrl != null}"
+                           th:href="${project.githubUrl}"
+                           th:text="${labels.github}"
+                           target="_blank"
+                           rel="noopener noreferrer"></a>
+
+                        <a class="btn btn-primary"
+                           th:if="${project.demoUrl != null}"
+                           th:href="${project.demoUrl}"
+                           th:text="${labels.liveDemo}"
+                           target="_blank"
+                           rel="noopener noreferrer"></a>
+
+                    </div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="home-more">
+        <a class="home-more-link" th:href="@{/projects}">
+            <span>Explore all projects</span>
+            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+
+    </section>
 
 </main>
 
