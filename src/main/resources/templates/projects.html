@@ -35,7 +35,10 @@
         </div>
 
         <div class="project-list" th:if="${!projectsPage.empty}">
-            <article class="project-row" th:each="project : ${projectsPage.projects}">
+
+            <article class="project-row"
+                     th:each="project : ${projectsPage.projects}"
+                     th:classappend="${project.featured} ? ' project-row--featured' : ''">
                 <div class="project-visual">
                     <div class="project-visual-top">
                         <span th:text="${project.statusLabel}"></span>

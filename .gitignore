@@ -36,3 +36,8 @@ build/
 .env
 .env.*
 !.env.example
+
+# Browser testing
+node_modules/
+playwright-report/
+test-results/

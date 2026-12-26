@@ -5,87 +5,134 @@
 <nav th:fragment="nav" class="main-nav">
     <div class="container nav-container">
 
-        <!-- Logo always left -->
-        <div class="logo">T.<span class="logo-span"> Dinkoanyane</span></div>
+        <!-- Logo -->
+        <div class="logo">
+            T.<span class="logo-span"> Dinkoanyane</span>
+        </div>
 
-        <!-- Desktop links (right side, hidden on mobile) -->
-        <ul class="nav-links desktop-nav">
-            <li><a th:href="@{/}">Home</a></li>
-            <li><a th:href="@{/about}">About Me</a></li>
-            <li><a th:href="@{/experience}">Experience</a></li>
-            <li><a th:href="@{/projects}">Projects</a></li>
-            <li><a th:href="@{/certifications}">Certifications</a></li>
-            <li><a th:href="@{/contact}">Contact</a></li>
+        <!-- Desktop navigation -->
+        <ul class="nav-links desktop-nav" aria-label="Main navigation">
+            <li>
+                <a th:href="@{/}">Home</a>
+            </li>
+            <li>
+                <a th:href="@{/about}">About Me</a>
+            </li>
+            <li>
+                <a th:href="@{/experience}">Experience</a>
+            </li>
+            <li>
+                <a th:href="@{/projects}">Projects</a>
+            </li>
+            <li>
+                <a th:href="@{/certifications}">Certifications</a>
+            </li>
+            <li>
+                <a th:href="@{/contact}">Contact</a>
+            </li>
         </ul>
 
-        <!-- Hamburger (mobile only) -->
-        <button class="nav-toggle" aria-label="Toggle navigation">
+        <!-- Mobile navigation toggle -->
+        <button
+                type="button"
+                class="nav-toggle"
+                aria-label="Toggle navigation"
+                aria-controls="mobile-navigation"
+                aria-expanded="false">
+
             <span class="hamburger"></span>
         </button>
 
     </div>
 
-    <!-- Mobile slide-in drawer (outside nav-container so it spans full height) -->
-    <div class="nav-menu" role="dialog" aria-label="Navigation menu">
+    <!-- Mobile navigation drawer -->
+    <div
+            class="nav-menu"
+            id="mobile-navigation"
+            role="dialog"
+            aria-label="Navigation menu"
+            aria-hidden="true">
 
         <!-- Profile header -->
         <div class="drawer-profile">
-            <img class="drawer-avatar" th:src="@{/images/hero_profile.png}" alt="Tumiso Dinkoanyane" />
+
+            <img
+                    class="drawer-avatar"
+                    th:src="@{/images/hero_profile.png}"
+                    alt="Tumiso Dinkoanyane" />
+
             <div class="drawer-profile-info">
                 <span class="drawer-name">Tumiso Dinkoanyane</span>
                 <span class="drawer-role">Data Engineer · BI Developer</span>
             </div>
+
         </div>
 
+        <!-- Mobile navigation links -->
         <nav aria-label="Site sections">
+
             <ul class="nav-links">
+
                 <li>
                     <a th:href="@{/}">
                         <i class="ti ti-home-2 nav-icon"></i>
                         <span>Home</span>
                     </a>
                 </li>
+
                 <li>
                     <a th:href="@{/about}">
                         <i class="ti ti-user nav-icon"></i>
                         <span>About Me</span>
                     </a>
                 </li>
+
                 <li>
                     <a th:href="@{/experience}">
                         <i class="ti ti-briefcase nav-icon"></i>
                         <span>Experience</span>
                     </a>
                 </li>
+
                 <li>
                     <a th:href="@{/projects}">
                         <i class="ti ti-layout-grid nav-icon"></i>
                         <span>Projects</span>
                     </a>
                 </li>
+
                 <li>
                     <a th:href="@{/certifications}">
                         <i class="ti ti-certificate nav-icon"></i>
                         <span>Certifications</span>
                     </a>
                 </li>
+
             </ul>
+
         </nav>
 
-        <!-- Pinned bottom CTA -->
+        <!-- Drawer contact action -->
         <div class="drawer-bottom">
+
             <a th:href="@{/contact}" class="drawer-contact-btn">
                 <i class="ti ti-send nav-icon"></i>
                 <span>Contact Me</span>
             </a>
+
         </div>
 
     </div>
 
-    <!-- Dark overlay behind drawer -->
-    <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+    <!-- Overlay behind mobile drawer -->
+    <div
+            class="nav-overlay"
+            id="nav-overlay"
+            aria-hidden="true">
+    </div>
 
     <script th:src="@{/js/modules/nav.js}"></script>
+
 </nav>
 
 <div th:fragment="footer" th:replace="~{util/footer.html :: footer}"></div>
