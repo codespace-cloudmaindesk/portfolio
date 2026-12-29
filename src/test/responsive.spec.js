@@ -82,3 +82,96 @@ test('only the current desktop navigation link is active', async ({ page }) => {
         page.locator('.desktop-nav a[aria-current="page"]')
     ).toHaveText('Experience');
 });
+
+test('homepage displays featured projects when available', async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 900 });
+    await page.goto('/');
+
+    const featuredSection = page.locator(
+        '[aria-labelledby="featured-projects-title"]'
+    );
+
+    await expect(featuredSection).toBeVisible();
+
+    const projectCards = featuredSection.locator('.featured-project-card');
+
+    await expect(projectCards).toHaveCount(3);
+});
+
+test('featured projects section displays valid project cards', async ({ page }) => {
+    await page.goto('/');
+
+    const featuredSection = page.locator(
+        '[aria-labelledby="featured-projects-title"]'
+    );
+
+    await expect(featuredSection).toBeVisible();
+
+    const projectCards = featuredSection.locator('.featured-project-card');
+
+    await expect(projectCards.first()).toBeVisible();
+
+    const count = await projectCards.count();
+    expect(count).toBeLessThanOrEqual(3);
+
+    for (let i = 0; i < count; i++) {
+        const card = projectCards.nth(i);
+
+        await expect(card.locator('h3')).not.toBeEmpty();
+        await expect(card.locator('p').first()).not.toBeEmpty();
+    }
+});
+for (const path of pages) {
+    test(`active navigation is correct for ${path}`, async ({ page }) => {
+        await page.setViewportSize({ width: 1366, height: 900 });
+        await page.goto(path);
+
+        const activeLinks = page.locator('.desktop-nav a.active');
+
+        await expect(activeLinks).toHaveCount(1);
+
+        await expect(activeLinks).toHaveAttribute('aria-current', 'page');
+    });
+}
+test('mobile navigation supports keyboard interaction', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+
+    const toggle = page.locator('.nav-toggle');
+    const menu = page.locator('.nav-menu');
+
+    await expect(toggle).toBeVisible();
+
+    await toggle.click();
+
+    await expect(menu).toHaveClass(/active/);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+
+    await page.keyboard.press('Escape');
+
+    await expect(menu).not.toHaveClass(/active/);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+for (const path of pages) {
+    test(`page remains free of horizontal overflow while scrolling: ${path}`, async ({ page }) => {
+        await page.setViewportSize({ width: 375, height: 812 });
+        await page.goto(path);
+
+        await page.evaluate(async () => {
+            window.scrollTo(0, document.body.scrollHeight);
+
+            await new Promise(resolve => setTimeout(resolve, 300));
+
+            window.scrollTo(0, 0);
+        });
+
+        const dimensions = await page.evaluate(() => ({
+            documentWidth: document.documentElement.scrollWidth,
+            viewportWidth: document.documentElement.clientWidth
+        }));
+
+        expect(dimensions.documentWidth).toBeLessThanOrEqual(
+            dimensions.viewportWidth
+        );
+    });
+}

@@ -1,259 +1,594 @@
-﻿<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+﻿
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tumiso Dinkoanyane — Data Engineer, BI Developer, and Business Analyst. Bridging business needs with technical solutions.">
+
+    <meta name="description"
+          content="Tumiso Dinkoanyane — Accounting, business analysis, data and software engineering. Explore projects, experience and professional development.">
+
+    <meta name="author" content="Tumiso Dinkoanyane">
+    <meta name="robots" content="index, follow">
+
     <title>Home | Tumiso Dinkoanyane</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-    <link rel="stylesheet" th:href="@{/css/base.css}" />
-    <link rel="stylesheet" th:href="@{/css/layout.css}" />
-    <link rel="stylesheet" th:href="@{/css/components.css}" />
-    <link rel="stylesheet" th:href="@{/css/pages/home.css}" />
-    <link rel="stylesheet" th:href="@{/css/pages/pipeline.css}" />
-    <link rel="stylesheet" th:href="@{/css/pages/projects.css}" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/pages/home.css}">
+    <link rel="stylesheet" th:href="@{/css/pages/pipeline.css}">
 </head>
+
 <body>
+
+<a class="visually-hidden" href="#main-content">Skip to main content</a>
 
 <div th:replace="~{fragments :: nav}"></div>
 
-<main>
+<main id="main-content">
 
-    <!-- HERO SECTION -->
-    <section class="container section hero" aria-label="Hero">
+    <!-- ================= HERO ================= -->
+
+    <section class="container section hero"
+             aria-labelledby="hero-heading">
+
         <div class="split-grid">
+
             <div class="hero-content">
-                <p class="hero-eyebrow"><span class="eyebrow-dash"></span> Hi, I'm</p>
-                <h1 class="hero-name">Tumiso<br>Dinkoanyane</h1>
-                <p class="hero-role" id="hero-role" th:attr="data-roles=${#strings.listJoin(roles, '|')}"></p>
-                <p class="hero-bio" th:text="${about.overview[0]}"></p>
+
+                <p class="hero-eyebrow">
+                    <span class="eyebrow-dash" aria-hidden="true"></span>
+                    Hi, I'm
+                </p>
+
+                <h1 class="hero-name" id="hero-heading">
+                    Tumiso<br>Dinkoanyane
+                </h1>
+
+                <p class="hero-role"
+                   id="hero-role"
+                   th:attr="data-roles=${#strings.listJoin(roles, '|')}"
+                   aria-live="polite">
+                </p>
+
+                <p class="hero-bio"
+                   th:text="${about.overview[0]}">
+                    Bridging business understanding, data and technology
+                    to build practical solutions.
+                </p>
+
                 <div class="hero-actions">
-                    <a class="btn btn-primary" th:href="@{/projects}" id="btn-view-portfolio">View Portfolio</a>
-                    <a class="btn btn-secondary" th:href="@{/contact}" id="btn-contact-me">Contact Me</a>
+                    <a class="btn btn-primary"
+                       th:href="@{/projects}">
+                        Explore My Work
+                        <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+
+                    <a class="btn btn-secondary"
+                       th:href="@{/contact}">
+                        Get in Touch
+                    </a>
                 </div>
+
             </div>
-            <div class="hero-visual" role="presentation" aria-hidden="true">
-                <div class="hero-circle hero-circle-bg"></div>
-                <div class="hero-circle hero-circle-top"><i class="ti ti-users"></i></div>
-                <div class="hero-circle hero-circle-left"><i class="ti ti-chart-bar"></i></div>
-                <div class="hero-circle hero-circle-right"><i class="ti ti-topology-star-3"></i></div>
-                <img class="hero-photo" th:src="@{/images/under_01.jpg}" alt="Tumiso Dinkoanyane profile photo" />
+
+            <div class="hero-visual">
+
+                <div class="hero-circle hero-circle-bg" aria-hidden="true"></div>
+
+                <div class="hero-circle hero-circle-top" aria-hidden="true">
+                    <i class="ti ti-users"></i>
+                </div>
+
+                <div class="hero-circle hero-circle-left" aria-hidden="true">
+                    <i class="ti ti-chart-bar"></i>
+                </div>
+
+                <div class="hero-circle hero-circle-right" aria-hidden="true">
+                    <i class="ti ti-topology-star-3"></i>
+                </div>
+
+                <img class="hero-photo"
+                     th:src="@{/images/under_01.jpg}"
+                     alt="Portrait of Tumiso Dinkoanyane"
+                     width="245"
+                     height="245"
+                     fetchpriority="high">
+
             </div>
+
         </div>
     </section>
 
-    <!-- TOOLKIT MARQUEE -->
-   <section class="home-marquee" aria-labelledby="toolkit-title">
+    <!-- ================= TOOLKIT ================= -->
+
+    <section class="home-marquee"
+             aria-labelledby="toolkit-title"
+             th:if="${allTools != null and !allTools.isEmpty()}">
 
         <div class="home-marquee-layout">
+
             <header class="home-marquee-head">
-                <h2 class="section-title" id="toolkit-title">What I<br>Work With</h2>
+                <h2 class="section-title" id="toolkit-title">
+                    What I<br>Work With
+                </h2>
             </header>
 
             <div class="home-marquee-track">
-                <ul class="home-marquee-group" th:if="${allTools != null and !allTools.isEmpty()}">
-                    <li class="home-marquee-item" th:each="tool : ${allTools}" th:text="${tool}"></li>
+
+                <ul class="home-marquee-group">
+                    <li class="home-marquee-item"
+                        th:each="tool : ${allTools}"
+                        th:text="${tool}">
+                    </li>
                 </ul>
 
-                <ul class="home-marquee-group" aria-hidden="true" th:if="${allTools != null and !allTools.isEmpty()}">
-                    <li class="home-marquee-item" th:each="tool : ${allTools}" th:text="${tool}"></li>
+                <ul class="home-marquee-group"
+                    aria-hidden="true">
+
+                    <li class="home-marquee-item"
+                        th:each="tool : ${allTools}"
+                        th:text="${tool}">
+                    </li>
+
                 </ul>
+
             </div>
         </div>
     </section>
 
-    <!-- PIPELINE: Accounting → three engines → metrics -->
-    <section class="container section" aria-labelledby="story-title">
+    <!-- ================= PROFESSIONAL STORY ================= -->
+
+    <section class="container section"
+             aria-labelledby="story-title">
+
         <header class="home-head">
+
+            <p class="hero-eyebrow">
+                <span class="eyebrow-dash" aria-hidden="true"></span>
+                MY PROFESSIONAL FOUNDATION
+            </p>
+
             <h2 id="story-title" class="section-heading">
                 Where Accounting Meets Technology
             </h2>
+
             <p class="home-lead">
                 Combining business understanding, data and technology
                 to build practical solutions.
             </p>
+
         </header>
 
-        <div class="pipe" th:with="hasMetrics=${#lists.size(metrics) >= 3}">
+        <div class="pipe"
+             th:with="hasMetrics=${metrics != null and #lists.size(metrics) >= 3}">
+
+            <!-- Accounting foundation -->
 
             <div class="card pipe-source">
+
                 <i class="ti ti-calculator pipe-icon" aria-hidden="true"></i>
+
                 <div>
-                    <h3 class="card-title">Accounting &amp; Business Foundation</h3>
+                    <h3 class="card-title">
+                        Accounting &amp; Business Foundation
+                    </h3>
+
                     <p class="card-description">
-                        <span th:text="${accEdu.qualification}">BCom in Accounting</span>
-                        · how numbers are produced, controlled and read
+                        <span th:text="${accEdu.qualification}">
+                            BCom in Accounting
+                        </span>
+                        · understanding how business numbers are produced,
+                        controlled and interpreted.
                     </p>
                 </div>
+
             </div>
+
+            <!-- Three professional paths -->
 
             <div class="pipe-cols">
 
+                <!-- Data and BI -->
+
                 <article class="pipe-col">
+
                     <div class="pipe-link" aria-hidden="true"></div>
+
                     <div class="card pipe-tile">
+
                         <div class="pipe-head">
-                            <i class="ti ti-chart-bar pipe-icon" aria-hidden="true"></i>
+                            <i class="ti ti-chart-bar pipe-icon"
+                               aria-hidden="true"></i>
+
                             <h3 class="card-title">Data &amp; BI</h3>
                         </div>
-                        <p class="card-description">Reporting the business can trust.</p>
-                        <ul class="pipe-chips"><li>SQL</li><li>Power BI</li><li>DAX</li><li>Python</li></ul>
+
+                        <p class="card-description">
+                            Turning business data into useful insights
+                            and reporting.
+                        </p>
+
+                        <ul class="pipe-chips">
+                            <li>SQL</li>
+                            <li>Power BI</li>
+                            <li>DAX</li>
+                            <li>Python</li>
+                        </ul>
+
                     </div>
-                    <div class="pipe-link pipe-link--out" aria-hidden="true"></div>
-                    <dl class="home-metric" th:if="${hasMetrics}" th:with="m=${metrics[0]}">
+
+                    <div class="pipe-link pipe-link--out"
+                         aria-hidden="true"></div>
+
+                    <dl class="home-metric"
+                        th:if="${hasMetrics}"
+                        th:with="m=${metrics[0]}">
+
                         <dt th:text="${m.label}">Dashboards Built</dt>
+
                         <dd>
-                            <span class="js-count" th:data-target="${m.target}" th:text="${m.target}">3</span>
-                            <span class="home-metric-suffix" th:text="${m.suffix}"></span>
+                            <span class="js-count"
+                                  th:data-target="${m.target}"
+                                  th:text="${m.target}">3</span>
+
+                            <span class="home-metric-suffix"
+                                  th:text="${m.suffix}"></span>
                         </dd>
+
                     </dl>
+
                 </article>
 
+                <!-- Software engineering -->
+
                 <article class="pipe-col">
+
                     <div class="pipe-link" aria-hidden="true"></div>
+
                     <div class="card pipe-tile">
+
                         <div class="pipe-head">
-                            <i class="ti ti-code pipe-icon" aria-hidden="true"></i>
-                            <h3 class="card-title">Software Engineering</h3>
+                            <i class="ti ti-code pipe-icon"
+                               aria-hidden="true"></i>
+
+                            <h3 class="card-title">
+                                Software Engineering
+                            </h3>
                         </div>
-                        <p class="card-description">The systems that put numbers to work.</p>
-                        <ul class="pipe-chips"><li>Java</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+
+                        <p class="card-description">
+                            Building systems that solve practical
+                            business problems.
+                        </p>
+
+                        <ul class="pipe-chips">
+                            <li>Java</li>
+                            <li>Spring Boot</li>
+                            <li>PostgreSQL</li>
+                        </ul>
+
                     </div>
-                    <div class="pipe-link pipe-link--out" aria-hidden="true"></div>
-                    <dl class="home-metric" th:if="${hasMetrics}" th:with="m=${metrics[1]}">
+
+                    <div class="pipe-link pipe-link--out"
+                         aria-hidden="true"></div>
+
+                    <dl class="home-metric"
+                        th:if="${hasMetrics}"
+                        th:with="m=${metrics[1]}">
+
                         <dt th:text="${m.label}">Projects Completed</dt>
+
                         <dd>
-                            <span class="js-count" th:data-target="${m.target}" th:text="${m.target}">4</span>
-                            <span class="home-metric-suffix" th:text="${m.suffix}"></span>
+                            <span class="js-count"
+                                  th:data-target="${m.target}"
+                                  th:text="${m.target}">4</span>
+
+                            <span class="home-metric-suffix"
+                                  th:text="${m.suffix}"></span>
                         </dd>
+
                     </dl>
+
                 </article>
 
+                <!-- SAP and ERP -->
+
                 <article class="pipe-col">
+
                     <div class="pipe-link" aria-hidden="true"></div>
+
                     <div class="card pipe-tile">
+
                         <div class="pipe-head">
-                            <i class="ti ti-building-factory-2 pipe-icon" aria-hidden="true"></i>
+                            <i class="ti ti-building-factory-2 pipe-icon"
+                               aria-hidden="true"></i>
+
                             <h3 class="card-title">SAP &amp; ERP</h3>
                         </div>
-                        <p class="card-description">Business processes, connected end to end.</p>
-                        <ul class="pipe-chips"><li>S/4HANA</li><li>Cloud ERP</li></ul>
+
+                        <p class="card-description">
+                            Understanding connected business processes
+                            and enterprise systems.
+                        </p>
+
+                        <ul class="pipe-chips">
+                            <li>S/4HANA</li>
+                            <li>Cloud ERP</li>
+                        </ul>
+
                     </div>
-                    <div class="pipe-link pipe-link--out" aria-hidden="true"></div>
-                    <dl class="home-metric" th:if="${hasMetrics}" th:with="m=${metrics[2]}">
-                        <dt th:text="${m.label}">SAP Business Processes</dt>
+
+                    <div class="pipe-link pipe-link--out"
+                         aria-hidden="true"></div>
+
+                    <dl class="home-metric"
+                        th:if="${hasMetrics}"
+                        th:with="m=${metrics[2]}">
+
+                        <dt th:text="${m.label}">
+                            SAP Business Processes
+                        </dt>
+
                         <dd>
-                            <span class="home-metric-suffix" th:text="${m.suffix}"></span>
-                            <span class="js-count" th:data-target="${m.target}" th:text="${m.target}">4</span>
+                            <span class="home-metric-suffix"
+                                  th:text="${m.suffix}"></span>
+
+                            <span class="js-count"
+                                  th:data-target="${m.target}"
+                                  th:text="${m.target}">4</span>
                         </dd>
+
                     </dl>
+
                 </article>
 
             </div>
         </div>
 
         <div class="home-more">
+
             <a class="home-more-link" th:href="@{/about}">
-                <span>Read the full story</span>
+                <span>Read My Professional Story</span>
                 <i class="ti ti-arrow-right" aria-hidden="true"></i>
             </a>
+
         </div>
+
+    </section>
+
+    <!-- ================= EDUCATION OVERVIEW ================= -->
+
+    <section class="container section"
+             aria-labelledby="education-overview-title">
+
+        <header class="home-head">
+
+            <p class="hero-eyebrow">
+                <span class="eyebrow-dash" aria-hidden="true"></span>
+                EDUCATION
+            </p>
+
+            <h2 class="section-heading" id="education-overview-title">
+                Business Knowledge. Technical Skills.
+            </h2>
+
+            <p class="home-lead">
+                My academic background brings together accounting
+                principles and software development.
+            </p>
+
+        </header>
+
+        <div class="card-grid">
+
+            <article class="card">
+
+                <i class="ti ti-calculator pipe-icon"
+                   aria-hidden="true"></i>
+
+                <h3 class="card-title"
+                    th:text="${accEdu.qualification}">
+                    BCom in Accounting
+                </h3>
+
+                <p class="card-description">
+                    A foundation in financial reporting,
+                    accounting principles and business operations.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <i class="ti ti-code pipe-icon"
+                   aria-hidden="true"></i>
+
+                <h3 class="card-title"
+                    th:text="${devEdu.qualification}">
+                    Diploma in Software Engineering
+                </h3>
+
+                <p class="card-description">
+                    Software development, programming concepts
+                    and building technology solutions.
+                </p>
+
+            </article>
+
+        </div>
+
+        <div class="home-more">
+
+            <a class="home-more-link" th:href="@{/education}">
+                <span>View Education</span>
+                <i class="ti ti-arrow-right" aria-hidden="true"></i>
+            </a>
+
+        </div>
+
     </section>
 
 
-<!-- FEATURED PROJECTS -->
-<section class="container projects-section home-featured-section"
-         aria-labelledby="featured-projects-heading"
-         th:with="content=${featuredProjects.content}, labels=${featuredProjects.content.labels}">
+    <!-- ================= FEATURED PROJECTS ================= -->
 
-    <header class="projects-header">
-        <div>
-            <p class="projects-kicker">SELECTED WORK</p>
-            <h2 class="projects-title" id="featured-projects-heading">
-                Featured<br>Projects
-            </h2>
+    <section class="container section"
+             aria-labelledby="featured-projects-title"
+             th:if="${featuredProjects != null}">
+
+        <header class="home-head featured-projects-header">
+
+            <div>
+                <p class="hero-eyebrow">
+                    <span class="eyebrow-dash" aria-hidden="true"></span>
+                    SELECTED WORK
+                </p>
+
+                <h2 class="section-heading" id="featured-projects-title">
+                    Featured Projects
+                </h2>
+
+                <p class="home-lead">
+                    A selection of projects demonstrating how I approach
+                    business problems through data and technology.
+                </p>
+            </div>
+
+            <a class="featured-view-all" th:href="@{/projects}">
+                View all projects
+                <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+            </a>
+
+        </header>
+
+        <div class="featured-projects-grid"
+             th:if="${!featuredProjects.empty}">
+
+            <article class="featured-project-card"
+                     th:each="project : ${featuredProjects.projects}">
+
+                <a class="featured-project-image"
+                   th:href="@{/projects}"
+                   th:aria-label="|View ${project.title} project details|">
+
+                    <img th:if="${!#strings.isEmpty(project.imageUrl)}"
+                         th:src="@{${project.imageUrl}}"
+                         th:alt="${project.imageAlt}"
+                         loading="lazy">
+
+                    <div class="featured-project-placeholder"
+                         th:if="${#strings.isEmpty(project.imageUrl)}"
+                         aria-hidden="true">
+                        <i class="ti ti-code"></i>
+                    </div>
+
+                    <span class="featured-project-number"
+                          th:text="${project.indexLabel}">
+                    PROJECT 01
+                </span>
+
+                </a>
+
+                <div class="featured-project-content">
+
+                    <div class="featured-project-meta">
+                        <span th:text="${project.statusLabel}">COMPLETED</span>
+                        <span th:text="${project.code}">PRJ-001</span>
+                    </div>
+
+                    <h3 class="featured-project-title"
+                        th:text="${project.title}">
+                        Project title
+                    </h3>
+
+                    <p class="featured-project-description"
+                       th:text="${project.shortDescription}">
+                        Project description.
+                    </p>
+
+                    <p class="featured-project-focus"
+                       th:if="${project.focus != null and !#strings.isEmpty(project.focus)}"
+                       th:text="${project.focus}">
+                        Project focus
+                    </p>
+
+                    <div class="featured-project-stack"
+                         th:if="${project.technologiesText != null}">
+                    <span th:text="${project.technologiesText}">
+                        Java · Spring Boot · PostgreSQL
+                    </span>
+                    </div>
+
+                    <div class="featured-project-actions">
+
+                        <a class="featured-project-link"
+                           th:href="@{/projects}">
+                            Explore case study
+                            <i class="ti ti-arrow-up-right"
+                               aria-hidden="true"></i>
+                        </a>
+
+                        <a th:if="${project.demoUrl != null}"
+                           th:href="${project.demoUrl}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="featured-external-link"
+                           aria-label="Open live project">
+                            <i class="ti ti-external-link"
+                               aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+            </article>
+
         </div>
 
-        <p class="projects-intro">
-            A selection of projects demonstrating how I combine
-            business understanding, data and software engineering
-            to solve practical problems.
-        </p>
-    </header>
+        <div class="featured-projects-empty"
+             th:if="${featuredProjects.empty}">
+            <p>Featured projects will appear here as they are published.</p>
+        </div>
 
-    <div class="projects-empty" th:if="${featuredProjects.empty}">
-        <p>No featured projects are available yet.</p>
-    </div>
+    </section>
 
-    <div class="project-list" th:unless="${featuredProjects.empty}">
+    <!-- ================= CONTACT CTA ================= -->
 
-        <article class="project-row"
-                 th:each="project : ${featuredProjects.projects}"
-                 th:classappend="${project.featured} ? ' project-row--featured' : ''">
+    <section class="container section"
+             aria-labelledby="home-contact-title">
 
-            <div class="project-visual">
-                <div class="project-visual-top">
-                    <span th:text="${project.statusLabel}"></span>
-                    <span th:text="${project.code}"></span>
-                </div>
+        <div class="card">
 
-                <img th:if="${!#strings.isEmpty(project.imageUrl)}"
-                     th:src="@{${project.imageUrl}}"
-                     th:alt="${project.imageAlt}"
-                     loading="lazy">
+            <p class="hero-eyebrow">
+                <span class="eyebrow-dash" aria-hidden="true"></span>
+                LET'S CONNECT
+            </p>
+
+            <h2 class="section-heading" id="home-contact-title">
+                Have a project or opportunity in mind?
+            </h2>
+
+            <p class="home-lead">
+                I'm always open to connecting, discussing ideas
+                and exploring opportunities to create practical solutions.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" th:href="@{/contact}">
+                    Contact Me
+                    <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+                </a>
+
+                <a class="btn btn-secondary" th:href="@{/experience}">
+                    View Experience
+                </a>
             </div>
 
-            <div class="project-details">
-                <p class="project-index" th:text="${project.indexLabel}"></p>
-
-                <h3 class="project-name" th:text="${project.title}"></h3>
-
-                <p class="project-summary"
-                   th:text="${project.shortDescription}"></p>
-
-                <dl class="project-meta">
-                    <div>
-                        <dt th:text="${labels.focus}"></dt>
-                        <dd th:text="${project.focus}"></dd>
-                    </div>
-                    <div>
-                        <dt th:text="${labels.stack}"></dt>
-                        <dd th:text="${project.technologiesText}"></dd>
-                    </div>
-                </dl>
-
-                <div class="project-row-footer">
-                    <span class="project-status"
-                          th:text="${project.codeAndStatus}"></span>
-
-                    <div class="case-links" th:if="${project.hasLinks()}">
-
-                        <a class="btn btn-secondary"
-                           th:if="${project.githubUrl != null}"
-                           th:href="${project.githubUrl}"
-                           th:text="${labels.github}"
-                           target="_blank"
-                           rel="noopener noreferrer"></a>
-
-                        <a class="btn btn-primary"
-                           th:if="${project.demoUrl != null}"
-                           th:href="${project.demoUrl}"
-                           th:text="${labels.liveDemo}"
-                           target="_blank"
-                           rel="noopener noreferrer"></a>
-
-                    </div>
-                </div>
-            </div>
-        </article>
-    </div>
-
-    <div class="home-more">
-        <a class="home-more-link" th:href="@{/projects}">
-            <span>Explore all projects</span>
-            <i class="ti ti-arrow-right" aria-hidden="true"></i>
-        </a>
-    </div>
+        </div>
 
     </section>
 
@@ -261,9 +596,9 @@
 
 <div th:replace="~{fragments :: footer}"></div>
 
-<script th:src="@{/js/app.js}"></script>
-<script th:src="@{/js/pages/typewriter.js}"></script>
-<script th:src="@{/js/pages/counter.js}"></script>
+<script th:src="@{/js/app.js}" defer></script>
+<script th:src="@{/js/pages/typewriter.js}" defer></script>
+<script th:src="@{/js/pages/counter.js}" defer></script>
 
 </body>
 </html>
